@@ -1,0 +1,75 @@
+openapi: 3.0.0
+info:
+  title: UK Company KYB API (Companies House)
+  version: 1.0.0
+  description: >-
+    One call returns a UK company's status (Active or Dissolved), profile, current and former
+    officers, and persons with significant control (PSC) as clean JSON. Also company search and
+    single profile lookup. Data comes live from the official Companies House register, cached for
+    24 hours. If the registry is rate limited or down you get HTTP 200 with a clear status field
+    instead of an error. Contains public sector information licensed under the Open Government Licence v3.0.
+servers:
+  - url: https://uk-company-kyb-api.p.rapidapi.com
+externalDocs:
+  description: Subscribe (free plan) and code examples
+  url: https://rapidapi.com/ahmedsaidmorsy206/api/uk-company-kyb-api
+security:
+  - rapidApiKey: []
+    rapidApiHost: []
+paths:
+  /company/{company_number}/kyb:
+    get:
+      operationId: companyKyb
+      summary: KYB bundle - profile, status, officers and PSC in one call
+      parameters:
+        - name: company_number
+          in: path
+          required: true
+          schema: { type: string }
+          description: UK company number, e.g. 00445790 (Tesco PLC) or SC123456
+      responses:
+        '200': { description: KYB result. Check the status field (OK, PARTIAL, NOT_FOUND, RATE_LIMITED, UPSTREAM_UNAVAILABLE). }
+  /company/{company_number}:
+    get:
+      operationId: companyProfile
+      summary: Company profile and status
+      parameters:
+        - name: company_number
+          in: path
+          required: true
+          schema: { type: string }
+          description: UK company number, e.g. 00445790
+      responses:
+        '200': { description: Company profile }
+  /search:
+    get:
+      operationId: searchCompanies
+      summary: Search UK companies by name or number
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string }
+          description: Company name or number to search for
+        - name: limit
+          in: query
+          required: false
+          schema: { type: integer, default: 10, maximum: 50 }
+          description: Results per page, max 50
+        - name: start
+          in: query
+          required: false
+          schema: { type: integer, default: 0 }
+          description: Start index for paging
+      responses:
+        '200': { description: Search results }
+components:
+  securitySchemes:
+    rapidApiKey:
+      type: apiKey
+      in: header
+      name: x-rapidapi-key
+    rapidApiHost:
+      type: apiKey
+      in: header
+      name: x-rapidapi-host
