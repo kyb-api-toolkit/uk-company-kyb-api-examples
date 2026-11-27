@@ -38,6 +38,10 @@ Base URL: `https://uk-company-kyb-api.p.rapidapi.com`
 
 Responses are cached for 24 hours. On a Companies House rate limit or outage the API returns HTTP 200 with a `status` such as `RATE_LIMITED` or `UPSTREAM_UNAVAILABLE`, never a 500. Always check `status` and `found`.
 
+## Postman
+
+Import [`uk.postman_collection.json`](uk.postman_collection.json) into Postman, set the `RAPIDAPI_KEY` collection variable, and send the requests.
+
 ## Plans
 
 | Plan | Price | Requests / month |

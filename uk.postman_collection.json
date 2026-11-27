@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "UK Company KYB API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "RAPIDAPI_KEY",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Search",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-rapidapi-host",
+            "value": "uk-company-kyb-api.p.rapidapi.com"
+          },
+          {
+            "key": "x-rapidapi-key",
+            "value": "{{RAPIDAPI_KEY}}"
+          }
+        ],
+        "url": {
+          "raw": "https://uk-company-kyb-api.p.rapidapi.com/search?q=tesco&limit=3",
+          "protocol": "https",
+          "host": [
+            "uk-company-kyb-api",
+            "p",
+            "rapidapi",
+            "com"
+          ],
+          "path": [
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "tesco"
+            },
+            {
+              "key": "limit",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "KYB",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-rapidapi-host",
+            "value": "uk-company-kyb-api.p.rapidapi.com"
+          },
+          {
+            "key": "x-rapidapi-key",
+            "value": "{{RAPIDAPI_KEY}}"
+          }
+        ],
+        "url": {
+          "raw": "https://uk-company-kyb-api.p.rapidapi.com/company/00445790/kyb",
+          "protocol": "https",
+          "host": [
+            "uk-company-kyb-api",
+            "p",
+            "rapidapi",
+            "com"
+          ],
+          "path": [
+            "company",
+            "00445790",
+            "kyb"
+          ]
+        }
+      }
+    }
+  ]
+}
